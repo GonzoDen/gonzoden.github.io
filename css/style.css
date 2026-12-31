@@ -283,6 +283,14 @@ body.cursed #publications-list .description, body.cursed #news-list .description
     color: #00ffea;
 }
 
+body.cursed #publications-list .highlight {
+    margin: 8px 0 0;
+    padding: 8px 12px;
+    border-left: 4px solid #ff00e6;
+    background: rgba(255, 0, 230, 0.15);
+    color: #fff;
+}
+
 body.cursed footer {
     background: repeating-linear-gradient(
         -45deg,
@@ -621,6 +629,15 @@ body.theme-normal #publications-list .description,
 body.theme-normal #news-list .description {
     color: #374151;
     margin-top: 8px;
+    line-height: 1.6;
+}
+
+body.theme-normal #publications-list .highlight {
+    margin: 8px 0 0;
+    padding: 8px 12px;
+    border-left: 3px solid #0b57d0;
+    background: #eef4ff;
+    color: #1f2937;
     line-height: 1.6;
 }
 

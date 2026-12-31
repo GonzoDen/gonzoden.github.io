@@ -1,0 +1,7 @@
+# Jekyll settings (GitHub Pages reads this automatically)
+markdown: kramdown
+# used for the "Last update" date in the footer
+timezone: America/Los_Angeles
+exclude:
+  - codeswing.json
+  - setup_env.sh

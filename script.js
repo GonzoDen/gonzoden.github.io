@@ -1,14 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
     const publications = [
+        { title: 'Whose Risk Gets Seen? Evaluating LLM Assessment of Mental Health Risk in Context', description: 'In preparation', highlight: 'Benchmarked nine frontier and open-weight LLMs against clinical experts, using context ablations and counterfactual edits to isolate effects of user history, self-disclosure, and prompt wording.' },
+        { title: 'NLP for Social Good: A Survey and Outlook of Challenges, Opportunities, and Responsible Deployment', link: 'https://aclanthology.org/2026.eacl-long.238', description: 'EACL 2026 (Long Papers). A survey of NLP for social good across nine domains relevant to global development and risk agendas.' },
         { title: 'Application of Artificial Intelligence in Mental Healthcare: Generative Pre-trained Transformer 3 (GPT-3) and Cognitive Distortions', link: 'https://doi.org/10.1007/978-3-031-47454-5_16', image: 'img/pics/pub1.png', description: 'The product of this research is TeaBot, an AI bot that applied GPT-3 models and uses methods of Cognitive Behavioral Therapy (CBT) to help users recognize and challenge distorted thoughts. Keywords: AI, Mental Health, GPT-3, CBT' },
         { title: 'Femicide dataset: Uzbekistan', link: 'https://eca.unwomen.org/sites/default/files/2025-10/Femicide_dataset_Uzbekistan.xlsx', image: 'img/pics/pub2.png', description: 'This dataset contains information about femicide cases in Uzbekistan. Research is conducted as part of a joint initiative of UN Women' },
         { title: 'A real man never asks for help: Exploring why men in Kyrgyzstan are four times more likely to die by suicide. ', link: 'https://cabar.asia/en/a-real-man-never-asks-for-help-exploring-why-men-in-kyrgyzstan-are-four-times-more-likely-to-die-by-suicide', image: 'img/pics/pub3.png', description: 'This research explores the factors that explain the complex dynamics of suicide in Kyrgyzstan. This research was conducted as part of a ForSet advanced fellowship.' },
     ];
 
     const news = [
-        { title: 'I gave an oral presentation of my work at the Annual Research Showcase at UW!', link: 'https://www.linkedin.com/feed/update/urn:li:activity:7218878692725276672/', image: 'path_to_news_image1.jpg', description: '10-29-25'},
-        { title: 'Invited as a Data Enginer to the UN Women research on femicide', link: 'https://www.linkedin.com/feed/update/urn:li:activity:7218878692725276672/', image: 'path_to_news_image1.jpg', description: '06-21-24' },
-        { title: 'Accepted to UW CSE as a PhD student', link: 'https://www.linkedin.com/feed/update/urn:li:activity:7218878692725276672/', image: 'path_to_news_image1.jpg', description: '02-08-24' },
+        { title: 'Our survey "NLP for Social Good" was published at EACL 2026!', link: 'https://aclanthology.org/2026.eacl-long.238', description: '03-2026' },
+        { title: 'I gave an oral presentation of my work at the Annual Research Showcase at UW!', image: 'path_to_news_image1.jpg', description: '10-29-25'},
+        { title: 'Invited as a Data Engineer to the UN Women research on femicide', image: 'path_to_news_image1.jpg', description: '06-21-24' },
+        { title: 'Accepted to UW CSE as a PhD student', image: 'path_to_news_image1.jpg', description: '02-08-24' },
         { title: 'Admitted to EPAM Systems as a Data Engineering Intern', link: 'https://www.linkedin.com/posts/deniz-nazarova_confluent-fundamentals-accreditation-deniz-activity-7196168337570070528-EWuu?utm_source=share&utm_medium=member_desktop', image: 'path_to_news_image2.jpg', description: '02-06-24' },
     ];
 
@@ -71,9 +74,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const publicationsList = document.getElementById('publications-list');
-    if (publicationsList) {
-        publicationsList.innerHTML = '';
-    }
+    // blog pages only need the theme toggle above, so stop here
+    if (!publicationsList) return;
+    publicationsList.innerHTML = '';
     publications.forEach(publication => {
         const listItem = document.createElement('li');
         
@@ -103,6 +106,14 @@ document.addEventListener('DOMContentLoaded', () => {
             description.className = 'description';
             description.textContent = publication.description;
             details.appendChild(description);
+        }
+
+        // optional key takeaway, shown on its own line in a highlighted box
+        if (publication.highlight) {
+            const highlight = document.createElement('p');
+            highlight.className = 'highlight';
+            highlight.textContent = publication.highlight;
+            details.appendChild(highlight);
         }
 
         listItem.appendChild(details);
@@ -141,7 +152,5 @@ document.addEventListener('DOMContentLoaded', () => {
         newsList.appendChild(listItem);
     });
 
-    // don't forget to update the last updatedate!
-    const lastUpdate = document.getElementById('last-update');
-    lastUpdate.textContent = new Date().toLocaleDateString();
+    // the "Last update" date is filled in by Jekyll each time the site is built (see index.html footer)
 });
